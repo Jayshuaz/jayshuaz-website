@@ -133,13 +133,14 @@ document.addEventListener('DOMContentLoaded', () => {
         if (e.key === 'Escape') closeModal();
     });
 
-    // Form submission
+    // Form submission — sends real email via Formsubmit.co
     if (modalForm) {
-        modalForm.addEventListener('submit', (e) => {
+        modalForm.addEventListener('submit', async (e) => {
             e.preventDefault();
 
             const submitBtn = document.getElementById('submitBtn');
-            submitBtn.querySelector('.submit-text').textContent = 'Sending...';
+            const submitText = submitBtn.querySelector('.submit-text');
+            submitText.textContent = 'Sending...';
             submitBtn.disabled = true;
 
             // Collect form data
@@ -147,43 +148,115 @@ document.addEventListener('DOMContentLoaded', () => {
             const data = {
                 name: formData.get('name'),
                 email: formData.get('email'),
-                phone: formData.get('phone'),
-                properties: formData.get('properties'),
+                phone: formData.get('phone') || 'Not provided',
+                properties: formData.get('properties') || 'Not specified',
                 services: formData.getAll('services'),
-                message: formData.get('message')
+                message: formData.get('message') || 'No additional details provided'
             };
 
-            // Build WhatsApp message
+            // Build a well-drafted email message body
+            const serviceLabels = {
+                'onboarding': 'Platform Onboarding',
+                'website': 'Website Design',
+                'hosting': 'Hosting & Infrastructure',
+                'all': 'Full Package (All Services)'
+            };
+            const selectedServices = data.services
+                .map(s => serviceLabels[s] || s)
+                .join(', ') || 'Not specified';
+
+            const emailBody = [
+                `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`,
+                `   NEW SERVICE REQUEST`,
+                `   Jayshuaz Software Solutions`,
+                `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`,
+                ``,
+                `CLIENT INFORMATION`,
+                `──────────────────`,
+                `Full Name:          ${data.name}`,
+                `Email Address:      ${data.email}`,
+                `Phone / WhatsApp:   ${data.phone}`,
+                ``,
+                `PROPERTY DETAILS`,
+                `──────────────────`,
+                `Number of Properties: ${data.properties}`,
+                ``,
+                `SERVICES REQUESTED`,
+                `──────────────────`,
+                `${selectedServices}`,
+                ``,
+                `ADDITIONAL DETAILS`,
+                `──────────────────`,
+                `${data.message}`,
+                ``,
+                `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`,
+                `Submitted via jayshuaz.vercel.app`,
+                `Date: ${new Date().toLocaleString('en-KE', { dateStyle: 'full', timeStyle: 'short' })}`,
+                `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`
+            ].join('\n');
+
+            // Build WhatsApp follow-up message
             const waMessage = [
                 `🏠 *New Service Request*`,
                 ``,
                 `*Name:* ${data.name}`,
                 `*Email:* ${data.email}`,
-                data.phone ? `*Phone:* ${data.phone}` : '',
-                data.properties ? `*Properties:* ${data.properties}` : '',
-                data.services.length ? `*Services:* ${data.services.join(', ')}` : '',
-                data.message ? `*Details:* ${data.message}` : ''
+                data.phone !== 'Not provided' ? `*Phone:* ${data.phone}` : '',
+                data.properties !== 'Not specified' ? `*Properties:* ${data.properties}` : '',
+                selectedServices !== 'Not specified' ? `*Services:* ${selectedServices}` : '',
+                data.message !== 'No additional details provided' ? `*Details:* ${data.message}` : ''
             ].filter(Boolean).join('\n');
 
-            // Simulate sending (in production, this would be an API call)
-            setTimeout(() => {
-                // Show success state
-                modalForm.style.display = 'none';
-                modalSuccess.classList.add('show');
+            // Prepare the payload for Formsubmit.co
+            const payload = new FormData();
+            payload.append('name', data.name);
+            payload.append('email', data.email);
+            payload.append('phone', data.phone);
+            payload.append('_subject', `🏠 New Service Request from ${data.name} — Jayshuaz`);
+            payload.append('Number of Properties', data.properties);
+            payload.append('Services Requested', selectedServices);
+            payload.append('Message', data.message);
+            payload.append('Full Details', emailBody);
+            payload.append('_captcha', 'false');
+            payload.append('_template', 'table');
+            payload.append('_autoresponse', `Hi ${data.name},\n\nThank you for reaching out to Jayshuaz Software Solutions! 🎉\n\nWe've received your service request for: ${selectedServices}.\n\nOur team will review your details and get back to you within 24 hours.\n\nIn the meantime, feel free to chat with us directly on WhatsApp: +254 718 612 803\n\nBest regards,\nJayshuaz Software Solutions Team`);
 
-                // Update WhatsApp link with form data
-                const waLink = modalSuccess.querySelector('.success-wa-btn');
-                if (waLink) {
-                    waLink.href = `https://wa.me/254718612803?text=${encodeURIComponent(waMessage)}`;
+            try {
+                const response = await fetch('https://formsubmit.co/ajax/softwaresolutionsjayshuaz@gmail.com', {
+                    method: 'POST',
+                    body: payload
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    // Show success state
+                    modalForm.style.display = 'none';
+                    modalSuccess.classList.add('show');
+
+                    // Update WhatsApp link with form data
+                    const waLink = modalSuccess.querySelector('.success-wa-btn');
+                    if (waLink) {
+                        waLink.href = `https://wa.me/254718612803?text=${encodeURIComponent(waMessage)}`;
+                    }
+
+                    // Reset form
+                    modalForm.reset();
+                } else {
+                    throw new Error('Submission failed');
                 }
-
-                // Reset form
-                modalForm.reset();
-                submitBtn.querySelector('.submit-text').textContent = 'Send Request';
+            } catch (error) {
+                console.error('Form submission error:', error);
+                // Fallback: open WhatsApp with the form data
+                alert('We couldn\'t send the form right now, but you can reach us directly on WhatsApp!');
+                window.open(`https://wa.me/254718612803?text=${encodeURIComponent(waMessage)}`, '_blank');
+            } finally {
+                submitText.textContent = 'Send Request';
                 submitBtn.disabled = false;
-            }, 1200);
+            }
         });
     }
+
 
     // ==============================
     // 3. SCROLL ANIMATIONS
