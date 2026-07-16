@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jayshuaz Software Solutions — Airbnb Onboarding, Websites & Hosting</title>
+    <meta name="description" content="Professional Airbnb onboarding to Booking.com & more. Custom vacation rental websites & cloud hosting by Jayshuaz Software Solutions.">
+    <meta name="keywords" content="Airbnb onboarding, vacation rental website, Booking.com listing, short-term rental, property management, cloud hosting, Jayshuaz">
+    <meta name="author" content="Jayshuaz Software Solutions">
+    <meta name="theme-color" content="#0A0E1A">
+    
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Jayshuaz Software Solutions — Launch Your Rental Empire Online">
+    <meta property="og:description" content="Professional Airbnb onboarding to Booking.com & more. Custom vacation rental websites & cloud hosting.">
+    <meta property="og:image" content="hero.png">
+    <meta property="og:url" content="https://jayshuaz.vercel.app">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Jayshuaz Software Solutions">
+    <meta name="twitter:description" content="From listing to booking — we handle the tech so you can focus on hospitality.">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="apple-touch-icon" href="logo.png">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- ===== PRELOADER ===== -->
+    <div class="preloader" id="preloader">
+        <div class="preloader-inner">
+            <img src="logo.png" alt="Jayshuaz" class="preloader-logo">
+            <div class="preloader-bar"><div class="preloader-fill"></div></div>
+            <span class="preloader-text">JAYSHUAZ</span>
+        </div>
+    </div>
+
+
+    <!-- ===== WHATSAPP FLOATING BUTTON ===== -->
+    <a href="https://wa.me/254718612803?text=Hello%20Jayshuaz%20Software%20Solutions!%20I%27m%20interested%20in%20your%20services." 
+       target="_blank" rel="noopener" class="whatsapp-float" id="whatsappBtn" aria-label="Chat on WhatsApp">
+        <div class="wa-pulse"></div>
+        <svg class="wa-icon" viewBox="0 0 32 32" fill="none">
+            <path d="M16.004 2.002C8.27 2.002 2 8.272 2 16.004c0 2.476.646 4.89 1.872 7.018L2 30l7.168-1.88A13.943 13.943 0 0016.004 30C23.736 30 30 23.736 30 16.004S23.736 2.002 16.004 2.002zm0 25.496a11.44 11.44 0 01-5.834-1.596l-.418-.248-4.34 1.14 1.16-4.24-.272-.432a11.42 11.42 0 01-1.748-6.118c0-6.324 5.148-11.472 11.472-11.472 6.324 0 11.472 5.148 11.472 11.472-.004 6.328-5.152 11.476-11.492 11.494z" fill="white"/>
+            <path d="M23.116 19.38c-.376-.188-2.228-1.1-2.572-1.224-.348-.124-.6-.188-.852.188-.252.376-.976 1.224-1.196 1.476-.22.252-.44.284-.816.096-.376-.188-1.588-.584-3.024-1.864-1.12-.996-1.876-2.228-2.096-2.604-.22-.376-.024-.58.164-.768.172-.168.376-.44.564-.66.188-.22.252-.376.376-.628.124-.252.064-.472-.032-.66-.096-.188-.852-2.056-1.168-2.816-.308-.74-.62-.64-.852-.652-.22-.012-.472-.012-.724-.012s-.66.096-.996.472c-.34.376-1.3 1.268-1.3 3.092 0 1.824 1.332 3.588 1.52 3.836.188.252 2.624 4.008 6.356 5.62.888.384 1.58.612 2.12.784.892.284 1.704.244 2.344.148.716-.108 2.228-.912 2.544-1.792.312-.88.312-1.636.22-1.792-.096-.156-.348-.252-.724-.44z" fill="white"/>
+        </svg>
+        <span class="wa-tooltip">Chat with us!</span>
+    </a>
+
+    <!-- ===== SERVICE REQUEST MODAL ===== -->
+    <div class="modal-overlay" id="serviceModal">
+        <div class="modal" role="dialog" aria-labelledby="modalTitle">
+            <button class="modal-close" id="modalClose" aria-label="Close">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </button>
+
+            <div class="modal-header">
+                <img src="logo.png" alt="Jayshuaz" class="modal-logo">
+                <h2 id="modalTitle">Request a Service</h2>
+                <p class="modal-subtitle">Tell us about your property and we'll craft a custom solution.</p>
+            </div>
+
+            <form class="modal-form" id="serviceForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="clientName">Full Name</label>
+                        <input type="text" id="clientName" name="name" placeholder="Your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="clientEmail">Email Address</label>
+                        <input type="email" id="clientEmail" name="email" placeholder="you@example.com" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="clientPhone">Phone / WhatsApp</label>
+                        <input type="tel" id="clientPhone" name="phone" placeholder="+254 7XX XXX XXX">
+                    </div>
+                    <div class="form-group">
+                        <label for="propertyCount">Number of Properties</label>
+                        <select id="propertyCount" name="properties">
+                            <option value="">Select...</option>
+                            <option value="1-3">1 – 3 properties</option>
+                            <option value="4-10">4 – 10 properties</option>
+                            <option value="11-25">11 – 25 properties</option>
+                            <option value="25+">25+ properties</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Services Needed</label>
+                    <div class="checkbox-grid">
+                        <label class="checkbox-card">
+                            <input type="checkbox" name="services" value="onboarding">
+                            <span class="cb-visual">
+                                <span class="cb-icon">🚀</span>
+                                <span class="cb-text">Platform Onboarding</span>
+                            </span>
+                        </label>
+                        <label class="checkbox-card">
+                            <input type="checkbox" name="services" value="website">
+                            <span class="cb-visual">
+                                <span class="cb-icon">🌐</span>
+                                <span class="cb-text">Website Design</span>
+                            </span>
+                        </label>
+                        <label class="checkbox-card">
+                            <input type="checkbox" name="services" value="hosting">
+                            <span class="cb-visual">
+                                <span class="cb-icon">☁️</span>
+                                <span class="cb-text">Hosting & Infrastructure</span>
+                            </span>
+                        </label>
+                        <label class="checkbox-card">
+                            <input type="checkbox" name="services" value="all">
+                            <span class="cb-visual">
+                                <span class="cb-icon">⚡</span>
+                                <span class="cb-text">Full Package</span>
+                            </span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="clientMessage">Tell us more about your needs</label>
+                    <textarea id="clientMessage" name="message" rows="3" placeholder="E.g. I have 5 apartments in Nairobi and want to list them on Booking.com and Airbnb..."></textarea>
+                </div>
+
+                <button type="submit" class="form-submit" id="submitBtn">
+                    <span class="submit-text">Send Request</span>
+                    <span class="submit-arrow">→</span>
+                </button>
+
+                <p class="form-note">We'll get back to you within 24 hours. Or chat us directly on 
+                    <a href="https://wa.me/254718612803" target="_blank" rel="noopener">WhatsApp</a>.
+                </p>
+            </form>
+
+            <!-- Success State -->
+            <div class="modal-success" id="modalSuccess">
+                <div class="success-icon">✓</div>
+                <h3>Request Sent!</h3>
+                <p>Thank you! Our team will reach out within 24 hours.</p>
+                <div class="success-actions">
+                    <a href="https://wa.me/254718612803" target="_blank" rel="noopener" class="success-wa-btn">
+                        <svg class="wa-icon-sm" viewBox="0 0 32 32" fill="none"><path d="M16 2C8.27 2 2 8.27 2 16c0 2.48.65 4.89 1.87 7.02L2 30l7.17-1.88A13.94 13.94 0 0016 30c7.73 0 14-6.27 14-14S23.73 2 16 2z" fill="#25D366"/><path d="M23.12 19.38c-.38-.19-2.23-1.1-2.57-1.22-.35-.12-.6-.19-.85.19-.25.38-.98 1.22-1.2 1.48-.22.25-.44.28-.82.1-.38-.19-1.59-.58-3.02-1.86-1.12-1-1.88-2.23-2.1-2.6-.22-.38-.02-.58.16-.77.17-.17.38-.44.56-.66.19-.22.25-.38.38-.63.12-.25.06-.47-.03-.66-.1-.19-.85-2.06-1.17-2.82-.31-.74-.62-.64-.85-.65-.22-.01-.47-.01-.72-.01s-.66.1-1 .47c-.34.38-1.3 1.27-1.3 3.09 0 1.82 1.33 3.59 1.52 3.84.19.25 2.62 4.01 6.36 5.62.89.38 1.58.61 2.12.78.89.28 1.7.24 2.34.15.72-.11 2.23-.91 2.54-1.79.31-.88.31-1.64.22-1.79-.1-.16-.35-.25-.72-.44z" fill="white"/></svg>
+                        Continue on WhatsApp
+                    </a>
+                    <button class="success-close" id="successClose">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== MAIN POSTER ===== -->
+    <div class="poster" id="poster" role="main">
+
+        <!-- ===== NAVIGATION BAR ===== -->
+        <nav class="navbar" id="navbar">
+            <div class="nav-inner">
+                <div class="brand">
+                    <img src="logo.png" alt="Jayshuaz Logo" class="logo">
+                    <div class="brand-text">
+                        <span class="brand-name">JAYSHUAZ</span>
+                        <span class="brand-sub">SOFTWARE SOLUTIONS</span>
+                    </div>
+                </div>
+                <div class="nav-links">
+                    <a href="#services" class="nav-link">Services</a>
+                    <a href="#platforms" class="nav-link">Platforms</a>
+                    <a href="#process" class="nav-link">Process</a>
+                    <a href="#contact" class="nav-link">Contact</a>
+                    <button class="nav-cta" id="navRequestBtn">Request Service</button>
+                </div>
+                <button class="mobile-menu" id="mobileMenu" aria-label="Menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+
+            <!-- Mobile dropdown -->
+            <div class="mobile-nav" id="mobileNav">
+                <a href="#services" class="mobile-link">Services</a>
+                <a href="#platforms" class="mobile-link">Platforms</a>
+                <a href="#process" class="mobile-link">Process</a>
+                <a href="#contact" class="mobile-link">Contact</a>
+                <button class="nav-cta mobile-cta" id="mobileRequestBtn">Request Service</button>
+            </div>
+        </nav>
+
+        <!-- ===== HERO SECTION ===== -->
+        <section class="hero" id="hero">
+            <div class="hero-overlay"></div>
+            <img src="hero.png" alt="Luxury vacation rental" class="hero-bg">
+
+            <!-- Floating particles -->
+            <div class="particles" id="particles"></div>
+
+            <div class="hero-content">
+                <p class="hero-eyebrow">
+                    <span class="eyebrow-line"></span>
+                    AIRBNB & VACATION RENTAL SOLUTIONS
+                    <span class="eyebrow-line"></span>
+                </p>
+                <h1 class="hero-title">
+                    Launch Your<br>
+                    <span class="gradient-text">Short-Term Rental</span><br>
+                    Empire Online
+                </h1>
+                <p class="hero-subtitle">
+                    From listing to booking — we handle the tech so you can focus on hospitality.
+                </p>
+                <div class="hero-buttons">
+                    <button class="btn-primary" id="heroRequestBtn">
+                        <span>Get Started</span>
+                        <svg viewBox="0 0 24 24" fill="none" width="20" height="20"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                    <a href="https://wa.me/254718612803?text=Hi%20Jayshuaz!%20I%27d%20like%20to%20learn%20more%20about%20your%20services." 
+                       target="_blank" rel="noopener" class="btn-whatsapp">
+                        <svg class="wa-icon-sm" viewBox="0 0 32 32" fill="none"><path d="M16 2C8.27 2 2 8.27 2 16c0 2.48.65 4.89 1.87 7.02L2 30l7.17-1.88A13.94 13.94 0 0016 30c7.73 0 14-6.27 14-14S23.73 2 16 2z" fill="#25D366"/><path d="M23.12 19.38c-.38-.19-2.23-1.1-2.57-1.22-.35-.12-.6-.19-.85.19-.25.38-.98 1.22-1.2 1.48-.22.25-.44.28-.82.1-.38-.19-1.59-.58-3.02-1.86-1.12-1-1.88-2.23-2.1-2.6-.22-.38-.02-.58.16-.77.17-.17.38-.44.56-.66.19-.22.25-.38.38-.63.12-.25.06-.47-.03-.66-.1-.19-.85-2.06-1.17-2.82-.31-.74-.62-.64-.85-.65-.22-.01-.47-.01-.72-.01s-.66.1-1 .47c-.34.38-1.3 1.27-1.3 3.09 0 1.82 1.33 3.59 1.52 3.84.19.25 2.62 4.01 6.36 5.62.89.38 1.58.61 2.12.78.89.28 1.7.24 2.34.15.72-.11 2.23-.91 2.54-1.79.31-.88.31-1.64.22-1.79-.1-.16-.35-.25-.72-.44z" fill="white"/></svg>
+                        <span>WhatsApp Us</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Floating Stats -->
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number" data-count="500">0</span>
+                    <span class="stat-suffix">+</span>
+                    <span class="stat-label">Properties Onboarded</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-number" data-count="30">0</span>
+                    <span class="stat-suffix">+</span>
+                    <span class="stat-label">Platforms Connected</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-number" data-count="99">0</span>
+                    <span class="stat-suffix">.9%</span>
+                    <span class="stat-label">Uptime Guarantee</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SERVICES SECTION ===== -->
+        <section class="services" id="services">
+            <div class="section-header">
+                <span class="section-tag">WHAT WE DO</span>
+                <h2 class="section-title">End-to-End Rental Technology</h2>
+                <p class="section-desc">Three powerful services. One seamless experience.</p>
+            </div>
+
+            <div class="services-grid">
+                <!-- Service 1 -->
+                <div class="service-card" id="service-onboard">
+                    <div class="card-glow"></div>
+                    <div class="card-icon">
+                        <svg viewBox="0 0 64 64" fill="none">
+                            <circle cx="32" cy="32" r="28" stroke="url(#g1)" stroke-width="2" stroke-dasharray="4 4" opacity="0.3"/>
+                            <path d="M32 12V32L44 44" stroke="url(#g1)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M20 20L32 8L44 20" stroke="url(#g1)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M32 8V36" stroke="url(#g1)" stroke-width="2.5" stroke-linecap="round"/>
+                            <path d="M16 44H48" stroke="url(#g1)" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M20 50H44" stroke="url(#g1)" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+                            <defs><linearGradient id="g1" x1="8" y1="8" x2="56" y2="56"><stop stop-color="#00D4AA"/><stop offset="1" stop-color="#0066FF"/></linearGradient></defs>
+                        </svg>
+                    </div>
+                    <span class="card-number">01</span>
+                    <h3 class="card-title">Platform Onboarding</h3>
+                    <p class="card-desc">
+                        We list your properties across <strong>Booking.com</strong>, <strong>Airbnb</strong>, <strong>Vrbo</strong>, <strong>Expedia</strong>, and 30+ channels — with optimized descriptions, professional photography guidance, and pricing strategies.
+                    </p>
+                    <ul class="card-features">
+                        <li><span class="check">✓</span> Multi-platform listing sync</li>
+                        <li><span class="check">✓</span> SEO-optimized descriptions</li>
+                        <li><span class="check">✓</span> Dynamic pricing setup</li>
+                        <li><span class="check">✓</span> Calendar synchronization</li>
+                    </ul>
+                    <button class="card-btn" data-service="Platform Onboarding">Request This Service →</button>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="service-card featured" id="service-website">
+                    <div class="card-glow"></div>
+                    <div class="featured-badge">MOST POPULAR</div>
+                    <div class="card-icon">
+                        <svg viewBox="0 0 64 64" fill="none">
+                            <rect x="6" y="10" width="52" height="38" rx="4" stroke="url(#g2)" stroke-width="2.5"/>
+                            <path d="M6 20H58" stroke="url(#g2)" stroke-width="2"/>
+                            <circle cx="12" cy="15" r="2" fill="#00D4AA"/><circle cx="18" cy="15" r="2" fill="#FFD700"/><circle cx="24" cy="15" r="2" fill="#FF6B6B"/>
+                            <path d="M22 32L28 38L22 44" stroke="#00D4AA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M42 32L36 38L42 44" stroke="#0066FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M20 52H44" stroke="url(#g2)" stroke-width="2.5" stroke-linecap="round"/>
+                            <defs><linearGradient id="g2" x1="6" y1="10" x2="58" y2="52"><stop stop-color="#00D4AA"/><stop offset="1" stop-color="#0066FF"/></linearGradient></defs>
+                        </svg>
+                    </div>
+                    <span class="card-number">02</span>
+                    <h3 class="card-title">Airbnb Website Design</h3>
+                    <p class="card-desc">
+                        Custom-built, conversion-focused <strong>direct booking websites</strong> that reduce platform commissions. Beautiful mobile-responsive designs with integrated booking engines and payment gateways.
+                    </p>
+                    <ul class="card-features">
+                        <li><span class="check">✓</span> Custom direct booking site</li>
+                        <li><span class="check">✓</span> Integrated payment processing</li>
+                        <li><span class="check">✓</span> Mobile-first responsive design</li>
+                        <li><span class="check">✓</span> Guest review integration</li>
+                    </ul>
+                    <button class="card-btn featured-btn" data-service="Website Design">Request This Service →</button>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="service-card" id="service-hosting">
+                    <div class="card-glow"></div>
+                    <div class="card-icon">
+                        <svg viewBox="0 0 64 64" fill="none">
+                            <path d="M32 8C18 8 12 16 12 20C8 20 4 24 4 30C4 36 8 40 14 40H50C56 40 60 36 60 30C60 24 56 20 52 20C52 16 46 8 32 8Z" stroke="url(#g3)" stroke-width="2.5"/>
+                            <path d="M24 48V40M32 52V40M40 48V40" stroke="url(#g3)" stroke-width="2.5" stroke-linecap="round"/>
+                            <path d="M20 56H44" stroke="url(#g3)" stroke-width="2.5" stroke-linecap="round"/>
+                            <path d="M28 24L32 20L36 24" stroke="#00D4AA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M32 20V32" stroke="#00D4AA" stroke-width="2" stroke-linecap="round"/>
+                            <defs><linearGradient id="g3" x1="4" y1="8" x2="60" y2="56"><stop stop-color="#00D4AA"/><stop offset="1" stop-color="#0066FF"/></linearGradient></defs>
+                        </svg>
+                    </div>
+                    <span class="card-number">03</span>
+                    <h3 class="card-title">Hosting & Infrastructure</h3>
+                    <p class="card-desc">
+                        Enterprise-grade <strong>cloud hosting</strong> with 99.9% uptime, automatic backups, SSL certificates, and 24/7 monitoring. Your booking system never sleeps.
+                    </p>
+                    <ul class="card-features">
+                        <li><span class="check">✓</span> 99.9% uptime SLA</li>
+                        <li><span class="check">✓</span> Auto-scaling cloud servers</li>
+                        <li><span class="check">✓</span> Daily backups & SSL</li>
+                        <li><span class="check">✓</span> 24/7 monitoring & support</li>
+                    </ul>
+                    <button class="card-btn" data-service="Hosting & Infrastructure">Request This Service →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== PLATFORMS SECTION ===== -->
+        <section class="platforms" id="platforms">
+            <div class="platforms-inner">
+                <div class="platforms-text">
+                    <span class="section-tag">CONNECTED PLATFORMS</span>
+                    <h2 class="section-title light">We Get You Listed<br>Where Guests Are Searching</h2>
+                    <p class="platforms-desc">Your properties, synchronized across every major booking platform — one dashboard, zero double-bookings, maximum revenue.</p>
+                    <div class="platform-names">
+                        <span class="platform-pill">Booking.com</span>
+                        <span class="platform-pill">Airbnb</span>
+                        <span class="platform-pill">Vrbo</span>
+                        <span class="platform-pill">Expedia</span>
+                        <span class="platform-pill">TripAdvisor</span>
+                        <span class="platform-pill">Agoda</span>
+                        <span class="platform-pill">Google Vacation</span>
+                        <span class="platform-pill">Hotels.com</span>
+                        <span class="platform-pill accent">+ 22 More</span>
+                    </div>
+                </div>
+                <div class="platforms-visual">
+                    <img src="platforms.png" alt="Connected booking platforms" class="platforms-img">
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== PROCESS SECTION ===== -->
+        <section class="process" id="process">
+            <div class="section-header">
+                <span class="section-tag">HOW IT WORKS</span>
+                <h2 class="section-title">From Zero to Booked — In 4 Simple Steps</h2>
+            </div>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-num">1</div>
+                    <div class="step-connector"></div>
+                    <h4>Discovery Call</h4>
+                    <p>We learn about your properties, goals, and target market.</p>
+                </div>
+                <div class="step">
+                    <div class="step-num">2</div>
+                    <div class="step-connector"></div>
+                    <h4>Strategy & Setup</h4>
+                    <p>Custom onboarding plan, optimized listings, and website design.</p>
+                </div>
+                <div class="step">
+                    <div class="step-num">3</div>
+                    <div class="step-connector"></div>
+                    <h4>Launch & Go Live</h4>
+                    <p>Your listings go live across all platforms simultaneously.</p>
+                </div>
+                <div class="step">
+                    <div class="step-num">4</div>
+                    <div class="step-connector last"></div>
+                    <h4>Grow & Optimize</h4>
+                    <p>Ongoing support, performance analytics, and revenue optimization.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== CTA / CONTACT SECTION ===== -->
+        <section class="cta" id="contact">
+            <div class="cta-glow"></div>
+            <div class="cta-content">
+                <h2 class="cta-title">Ready to Fill Every Night?</h2>
+                <p class="cta-desc">Get a free consultation and see how we can transform your rental business.</p>
+                <div class="cta-actions">
+                    <button class="cta-button" id="ctaRequestBtn">
+                        <span class="cta-btn-text">Request a Service</span>
+                        <span class="cta-btn-arrow">→</span>
+                    </button>
+                    <a href="https://wa.me/254718612803?text=Hello%20Jayshuaz!%20I%27d%20like%20a%20free%20consultation%20for%20my%20rental%20properties." 
+                       target="_blank" rel="noopener" class="cta-whatsapp">
+                        <svg class="wa-icon-sm" viewBox="0 0 32 32" fill="none"><path d="M16 2C8.27 2 2 8.27 2 16c0 2.48.65 4.89 1.87 7.02L2 30l7.17-1.88A13.94 13.94 0 0016 30c7.73 0 14-6.27 14-14S23.73 2 16 2z" fill="#25D366"/><path d="M23.12 19.38c-.38-.19-2.23-1.1-2.57-1.22-.35-.12-.6-.19-.85.19-.25.38-.98 1.22-1.2 1.48-.22.25-.44.28-.82.1-.38-.19-1.59-.58-3.02-1.86-1.12-1-1.88-2.23-2.1-2.6-.22-.38-.02-.58.16-.77.17-.17.38-.44.56-.66.19-.22.25-.38.38-.63.12-.25.06-.47-.03-.66-.1-.19-.85-2.06-1.17-2.82-.31-.74-.62-.64-.85-.65-.22-.01-.47-.01-.72-.01s-.66.1-1 .47c-.34.38-1.3 1.27-1.3 3.09 0 1.82 1.33 3.59 1.52 3.84.19.25 2.62 4.01 6.36 5.62.89.38 1.58.61 2.12.78.89.28 1.7.24 2.34.15.72-.11 2.23-.91 2.54-1.79.31-.88.31-1.64.22-1.79-.1-.16-.35-.25-.72-.44z" fill="white"/></svg>
+                        <span>Chat on WhatsApp</span>
+                    </a>
+                </div>
+                <div class="cta-contact">
+                    <a href="mailto:softwaresolutionsjayshuaz@gmail.com" class="contact-item">
+                        <svg class="contact-icon" viewBox="0 0 24 24" fill="none"><path d="M3 8L10.89 13.26C11.22 13.48 11.6 13.6 12 13.6C12.4 13.6 12.78 13.48 13.11 13.26L21 8M5 19H19C20.1 19 21 18.1 21 17V7C21 5.9 20.1 5 19 5H5C3.9 5 3 5.9 3 7V17C3 18.1 3.9 19 5 19Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        <span>softwaresolutionsjayshuaz@gmail.com</span>
+                    </a>
+                    <a href="tel:+254718612803" class="contact-item">
+                        <svg class="contact-icon" viewBox="0 0 24 24" fill="none"><path d="M22 16.92V19.92C22 20.48 21.78 21.01 21.39 21.39C21.01 21.78 20.48 22 19.92 22C16.56 21.68 13.36 20.47 10.61 18.51C8.06 16.73 5.95 14.62 4.17 12.07C2.18 9.27 0.97 6.03 0.68 2.63C0.68 2.08 0.89 1.55 1.27 1.17C1.65 0.79 2.17 0.58 2.72 0.58H5.72C6.72 0.57 7.58 1.29 7.72 2.28C7.85 3.36 8.11 4.42 8.49 5.44C8.78 6.17 8.6 7.01 8.04 7.57L6.82 8.79C8.45 11.62 10.74 13.91 13.57 15.54L14.79 14.32C15.35 13.76 16.19 13.58 16.92 13.87C17.94 14.25 19 14.51 20.08 14.64C21.08 14.78 21.8 15.65 21.79 16.66L22 16.92Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        <span>+254 718 612 803</span>
+                    </a>
+                    <a href="https://wa.me/254718612803" target="_blank" rel="noopener" class="contact-item wa-contact">
+                        <svg class="contact-icon" viewBox="0 0 24 24" fill="none"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.77.46 3.49 1.34 5.01L2 22l5.09-1.33A9.96 9.96 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        <span>WhatsApp: +254 718 612 803</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== FOOTER ===== -->
+        <footer class="footer">
+            <div class="footer-inner">
+                <div class="footer-brand">
+                    <img src="logo.png" alt="Jayshuaz" class="footer-logo">
+                    <span class="footer-name">JAYSHUAZ SOFTWARE SOLUTIONS</span>
+                </div>
+                <div class="footer-links">
+                    <a href="mailto:softwaresolutionsjayshuaz@gmail.com">Email</a>
+                    <span class="footer-dot">·</span>
+                    <a href="https://wa.me/254718612803" target="_blank" rel="noopener">WhatsApp</a>
+                    <span class="footer-dot">·</span>
+                    <a href="tel:+254718612803">Call</a>
+                </div>
+                <p class="footer-copy">© 2026 Jayshuaz Software Solutions. All rights reserved.</p>
+            </div>
+        </footer>
+
+    </div>
+
+    <script src="animations.js"></script>
+</body>
+</html>

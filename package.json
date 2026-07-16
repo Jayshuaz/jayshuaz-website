@@ -1,0 +1,10 @@
+{
+  "name": "jayshuaz-website",
+  "version": "1.0.0",
+  "description": "Jayshuaz Software Solutions - Airbnb Onboarding, Websites & Hosting",
+  "private": true,
+  "scripts": {
+    "start": "npx serve .",
+    "dev": "npx serve ."
+  }
+}
