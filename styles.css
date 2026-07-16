@@ -988,6 +988,114 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 .wa-contact .contact-icon { color: var(--wa-green); }
 
 /* ============================
+   DOWNLOADS / MEDIA KIT
+   ============================ */
+.downloads {
+    padding: 60px 40px;
+    background: var(--bg-dark);
+    position: relative;
+}
+
+.downloads::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(0,212,170,0.3), transparent);
+}
+
+.downloads-inner {
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+.downloads-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+}
+
+.download-card {
+    background: var(--bg-card);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: all 0.4s ease;
+}
+
+.download-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(0,212,170,0.2);
+    box-shadow: var(--shadow-glow);
+}
+
+.download-preview {
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0,212,170,0.03);
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    min-height: 200px;
+}
+
+.download-img {
+    max-width: 100%;
+    max-height: 220px;
+    object-fit: contain;
+    border-radius: var(--radius-sm);
+    transition: transform 0.3s ease;
+}
+
+.download-card:hover .download-img {
+    transform: scale(1.03);
+}
+
+.download-info {
+    padding: 24px;
+}
+
+.download-info h4 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+}
+
+.download-info p {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 16px;
+}
+
+.download-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 24px;
+    background: var(--gradient-primary);
+    color: var(--bg-dark);
+    font-size: 0.85rem;
+    font-weight: 700;
+    border-radius: 100px;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 12px rgba(0,212,170,0.2);
+    text-decoration: none;
+}
+
+.download-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(0,212,170,0.35);
+}
+
+.download-btn svg {
+    flex-shrink: 0;
+}
+
+/* ============================
    FOOTER
    ============================ */
 .footer {
@@ -1401,6 +1509,8 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 
     .footer-inner { flex-direction: column; text-align: center; }
 
+    .downloads-grid { grid-template-columns: 1fr; max-width: 500px; margin: 0 auto; }
+
     .form-row { grid-template-columns: 1fr; }
     .checkbox-grid { grid-template-columns: 1fr 1fr; }
 }
@@ -1416,6 +1526,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
     .platforms { padding: 40px 20px; }
     .process { padding: 40px 20px; }
     .cta { padding: 40px 20px; }
+    .downloads { padding: 40px 20px; }
     .modal { padding: 24px; }
     .checkbox-grid { grid-template-columns: 1fr; }
     .whatsapp-float { bottom: 20px; right: 20px; width: 54px; height: 54px; }
