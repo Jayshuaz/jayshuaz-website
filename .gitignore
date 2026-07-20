@@ -1,21 +1,15 @@
-# Dependencies
+﻿*.log
+.next/
+out/
+.env
+.env*.local
+.vercel/
 node_modules/
-
-# OS files
 .DS_Store
 Thumbs.db
 desktop.ini
-
-# IDE
 .vscode/
 .idea/
 *.swp
 *.swo
-
-# Vercel
-.vercel/
-
-# Logs
-*.log
-
-.vercel
+tsconfig.tsbuildinfo
